@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pokemon Booster Collector</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+
+    <!-- ===== HEADER ===== -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon">⚡</div>
+        <div>
+          <h1>Pokemon Booster Collector</h1>
+          <p>Симулятор відкриття бустерів і збору колекції</p>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <div class="balance-box">
+          <span class="coin-icon">🪙</span>
+          <span id="balance-display">0</span>
+          <span class="balance-text">монет</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ===== NAVIGATION ===== -->
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="shop-tab">Магазин</button>
+      <button class="tab-btn" data-tab="inventory-tab">Інвентар</button>
+      <button class="tab-btn" data-tab="stats-tab">Статистика</button>
+    </nav>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="page-content">
+
+      <!-- ===== SHOP TAB ===== -->
+      <section class="tab-panel active" id="shop-tab">
+        <div class="section-header">
+          <h2>🛒 Магазин бустерів</h2>
+          <p>Обирай набір, дивись шанси та відкривай нові картки.</p>
+        </div>
+
+        <div class="boosters-grid">
+          <article class="booster-card" data-booster="basic">
+            <div class="booster-card-top">
+              <div class="booster-img">📦</div>
+              <div>
+                <h3>Basic Booster</h3>
+                <p class="booster-desc">Найдешевший бустер для старту колекції</p>
+              </div>
+            </div>
+
+            <div class="booster-meta">
+              <p class="booster-price">💰 100 монет</p>
+              <p class="booster-chances">Common 70% · Rare 25% · Epic 5%</p>
+            </div>
+
+            <div class="booster-actions">
+              <button class="btn-secondary" onclick="previewBooster('basic')">Переглянути карти</button>
+              <button class="btn-primary btn-buy" onclick="openBooster('basic')">Відкрити</button>
+            </div>
+          </article>
+
+          <article class="booster-card" data-booster="rare">
+            <div class="booster-card-top">
+              <div class="booster-img">🎁</div>
+              <div>
+                <h3>Rare Booster</h3>
+                <p class="booster-desc">Підвищений шанс на рідкісні та епічні картки</p>
+              </div>
+            </div>
+
+            <div class="booster-meta">
+              <p class="booster-price">💰 300 монет</p>
+              <p class="booster-chances">Common 40% · Rare 40% · Epic 15% · Legendary 5%</p>
+            </div>
+
+            <div class="booster-actions">
+              <button class="btn-secondary" onclick="previewBooster('rare')">Переглянути карти</button>
+              <button class="btn-primary btn-buy" onclick="openBooster('rare')">Відкрити</button>
+            </div>
+          </article>
+
+          <article class="booster-card" data-booster="epic">
+            <div class="booster-card-top">
+              <div class="booster-img">👑</div>
+              <div>
+                <h3>Epic Booster</h3>
+                <p class="booster-desc">Найкращий шанс отримати Epic або Legendary</p>
+              </div>
+            </div>
+
+            <div class="booster-meta">
+              <p class="booster-price">💰 700 монет</p>
+              <p class="booster-chances">Rare 30% · Epic 50% · Legendary 20%</p>
+            </div>
+
+            <div class="booster-actions">
+              <button class="btn-secondary" onclick="previewBooster('epic')">Переглянути карти</button>
+              <button class="btn-primary btn-buy" onclick="openBooster('epic')">Відкрити</button>
+            </div>
+          </article>
+        </div>
+
+        <!-- ===== OPENING AREA ===== -->
+        <section class="opening-zone">
+          <div class="section-header">
+            <h2>🎴 Відкриття бустера</h2>
+            <p>Тут буде показана остання отримана картка.</p>
+          </div>
+
+          <div class="open-animation" id="open-animation">
+            <div class="roulette-wrap" id="roulette-wrap">
+              <div class="roulette-pointer"></div>
+              <div class="roulette-window">
+                <div class="roulette-track" id="roulette-track"></div>
+              </div>
+            </div>
+            <div class="card-reveal" id="card-reveal">
+              <div class="card-inner" id="card-inner">
+                <div class="card-front">
+                  <div class="card-back-design">?</div>
+                </div>
+                <div class="card-back" id="card-face">
+                  <div class="placeholder-card">
+                    <div class="placeholder-icon">🎴</div>
+                    <p>Відкрий бустер, щоб побачити картку</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="open-result-info" id="open-result-info">
+              <p>Остання картка ще не відкрита.</p>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <!-- ===== INVENTORY TAB ===== -->
+      <section class="tab-panel" id="inventory-tab">
+        <div class="section-header">
+          <h2>🎒 Мій інвентар</h2>
+          <p>Тут зберігаються всі отримані картки та їх кількість.</p>
+        </div>
+
+        <div class="inventory-toolbar">
+          <div class="inventory-summary">
+            <span>Унікальних карток: <strong id="unique-count">0</strong></span>
+            <span>Усього карток: <strong id="total-count">0</strong></span>
+          </div>
+        </div>
+
+        <div class="inventory-grid" id="inventory-grid">
+          <p class="empty-msg" id="empty-msg">Відкрий бустер, щоб отримати картки!</p>
+        </div>
+      </section>
+
+      <!-- ===== STATS TAB ===== -->
+      <section class="tab-panel" id="stats-tab">
+        <div class="section-header">
+          <h2>📊 Статистика</h2>
+          <p>Поточний прогрес гравця та коротка інформація про сесію.</p>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <span class="stat-num" id="stat-boosters">0</span>
+            <span class="stat-label">Бустерів відкрито</span>
+          </div>
+
+          <div class="stat-box">
+            <span class="stat-num" id="stat-cards">0</span>
+            <span class="stat-label">Карток отримано</span>
+          </div>
+
+          <div class="stat-box">
+            <span class="stat-num" id="stat-sold">0</span>
+            <span class="stat-label">Карток продано</span>
+          </div>
+        </div>
+
+        <div class="danger-zone">
+          <button class="btn-danger" onclick="resetProgress()">🗑️ Очистити прогрес</button>
+        </div>
+        
+      </section>
+    </main>
+
+    <!-- ===== BOOSTER PREVIEW MODAL ===== -->
+    <div class="modal hidden" id="preview-modal">
+      <div class="modal-overlay" onclick="closePreview()"></div>
+
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 id="preview-title">Можливі картки</h3>
+          <button class="modal-close" onclick="closePreview()">✖</button>
+        </div>
+
+        <div class="modal-body">
+          <div class="preview-chances" id="preview-chances"></div>
+          <div class="preview-grid" id="preview-grid"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
