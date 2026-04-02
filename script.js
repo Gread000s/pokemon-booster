@@ -42,7 +42,7 @@ const BOOSTERS = {
     key: "basic",
     name: "Basic Booster",
     price: 100,
-    chances: { common: 70, rare: 20, epic: 9, legendary: 1 }
+    chances: { common: 70, rare: 20, epic: 9.5, legendary: 0.5 }
   },
   rare: {
     key: "rare",

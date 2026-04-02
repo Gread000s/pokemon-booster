@@ -715,7 +715,10 @@ body {
   border-radius: 22px;
   box-shadow: var(--shadow);
   z-index: 1;
+  max-height: calc(100vh - 80px);
   overflow: hidden;
+  display: flex;
+  flex-direction: column;
 }
 
 .modal-header {
@@ -749,6 +752,8 @@ body {
 
 .modal-body {
   padding: 20px 22px 24px;
+  overflow-y: auto;
+  max-height: calc(100vh - 170px);
 }
 
 .preview-chances {
